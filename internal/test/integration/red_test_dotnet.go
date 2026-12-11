@@ -79,6 +79,24 @@ func testREDMetricsDotNetHTTP(t *testing.T) {
 	}
 }
 
+func testDotnetInferredServiceNamespace(t *testing.T) {
+	url := "http://localhost:5267"
+	waitForTestComponents(t, url)
+
+	pq := promtest.Client{HostPort: prometheusHostPort}
+	require.EventuallyWithT(t, func(ct *assert.CollectT) {
+		ti.DoHTTPGet(t, url+"/greeting", 200)
+		results, err := pq.Query(`http_server_request_duration_seconds_count{` +
+			`job="contoso/dotnetserver",` +
+			`service_namespace="contoso",` +
+			`service_name="dotnetserver",` +
+			`service_version="2.3.4-beta.1",` +
+			`http_route="/greeting"}`)
+		require.NoError(ct, err)
+		assert.NotEmpty(ct, results)
+	}, testTimeout, time.Second)
+}
+
 func testDotnetHarvestedRoute(t *testing.T, url string) {
 	for range 4 {
 		ti.DoHTTPGet(t, url+"/api/customers/42", 200)

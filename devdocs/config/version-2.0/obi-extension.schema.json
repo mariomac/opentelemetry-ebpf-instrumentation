@@ -2019,6 +2019,18 @@
         }
       }
     },
+    "DotnetRuntime": {
+      "type": "object",
+      "description": ".NET service metadata controls.",
+      "additionalProperties": false,
+      "properties": {
+        "infer_service_namespace": {
+          "type": "boolean",
+          "default": false,
+          "description": "Infer a missing service namespace from the entry assembly company or the first segment of a dotted assembly name."
+        }
+      }
+    },
     "Runtimes": {
       "type": "object",
       "description": "Runtime injection mechanism configurations. These control how language-specific runtime instrumentation is injected into workloads selected via the global selection rules.",
@@ -2056,6 +2068,13 @@
           "default": {
             "enabled": false,
             "filter": {}
+          }
+        },
+        "dotnet": {
+          "$ref": "#/$defs/DotnetRuntime",
+          "description": ".NET service metadata controls.\nIf omitted, .NET defaults are used.\n",
+          "default": {
+            "infer_service_namespace": false
           }
         }
       }

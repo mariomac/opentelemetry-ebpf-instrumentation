@@ -685,6 +685,15 @@ Sources 2 to 4 yield the organization of the reverse-domain name, for example `c
 Explicit and Kubernetes namespaces take precedence.
 The Collector receiver exposes the same option under `runtimes.java`.
 
+`capture.runtimes.dotnet.infer_service_namespace` defaults to `false`. The `dotnet` section has no other fields.
+When enabled, OBI reads the entry assembly to fill a missing `service.namespace` from the first of these sources that yields a value:
+
+1. The assembly company (`AssemblyCompanyAttribute`, set by the `<Company>` MSBuild property), unless it equals the assembly name, which is the .NET SDK default.
+2. The first segment of a dotted assembly name, for example `Contoso.Orders.Api` yields `Contoso`.
+
+Explicit and Kubernetes namespaces take precedence.
+The Collector receiver exposes the same option under `runtimes.dotnet`.
+
 `capture.runtimes.rust.enabled` controls experimental Tokio task tracking and Rustls plaintext capture.
 Tokio probes carry a request's trace context from task to task; Rustls probes expose HTTP/1 and HTTP/2 plaintext to the generic protocol decoders.
 Both features require retained probe symbols on Linux amd64 or arm64. Rustls capture also requires an identifiable library version and matching recorded layouts; it does not insert HTTPS headers.

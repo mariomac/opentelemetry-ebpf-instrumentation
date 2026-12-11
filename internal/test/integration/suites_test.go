@@ -684,6 +684,22 @@ func TestSuite_DotNetTLS(t *testing.T) {
 	}
 }
 
+func TestSuite_DotNet_InferNamespace(t *testing.T) {
+	runtime := dotnetApplicationImages[len(dotnetApplicationImages)-1]
+	compose, err := docker.ComposeSuite("docker-compose-dotnet.yml",
+		path.Join(pathOutput, "test-suite-dotnet-infer-namespace.log"))
+	require.NoError(t, err)
+
+	compose.Env = append(compose.Env, "DOTNET_OBI_CONFIG=obi-config-dotnet-infer-namespace-v2.yml",
+		"DOTNET_VERSION="+runtime.version, "DOTNET_SDK_IMAGE="+runtime.sdk, "DOTNET_ASPNET_IMAGE="+runtime.aspnet)
+	require.NoError(t, compose.Up())
+	t.Cleanup(func() { require.NoError(t, compose.Close()) })
+	t.Cleanup(func() { runWeaverValidation(t) })
+
+	requireOBIConfigV2(t, compose, "dotnet")
+	t.Run(".NET inferred service namespace", testDotnetInferredServiceNamespace)
+}
+
 func testDotNetREDMetrics(t *testing.T, runtime dotnetApplicationImage, tls bool) {
 	port, protocol := "5266", "http"
 	if tls {

@@ -263,6 +263,11 @@ section empty once drained.
   class package, set `capture.runtimes.java.infer_service_namespace: true` in standalone
   Config v2 or `runtimes.java.infer_service_namespace: true` in the Collector receiver.
   Explicit and Kubernetes namespaces take precedence.
+- .NET namespace inference is off by default. To infer a missing `service.namespace` from
+  the entry assembly company or the first segment of a dotted assembly name, set
+  `capture.runtimes.dotnet.infer_service_namespace: true` in standalone Config v2 or
+  `runtimes.dotnet.infer_service_namespace: true` in the Collector receiver.
+  Explicit and Kubernetes namespaces take precedence.
 - Java services built with Spring Boot build info report `service.version` from
   `build.version` in `META-INF/build-info.properties` instead of the manifest
   `Implementation-Version`, matching the OpenTelemetry Java agent. Services whose two values

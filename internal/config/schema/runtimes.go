@@ -5,10 +5,11 @@ package schema // import "go.opentelemetry.io/obi/internal/config/schema"
 
 // CaptureRuntimes groups language runtime capture settings.
 type CaptureRuntimes struct {
-	Go     GoRuntime   `yaml:"go"`
-	NodeJS Runtime     `yaml:"nodejs"`
-	Java   JavaRuntime `yaml:"java"`
-	Rust   Runtime     `yaml:"rust"`
+	Go     GoRuntime     `yaml:"go"`
+	NodeJS Runtime       `yaml:"nodejs"`
+	Java   JavaRuntime   `yaml:"java"`
+	Rust   Runtime       `yaml:"rust"`
+	Dotnet DotnetRuntime `yaml:"dotnet"`
 }
 
 // Runtime describes generic language runtime capture settings.
@@ -32,6 +33,11 @@ type JavaRuntime struct {
 	Debug                 JavaDebug        `yaml:"debug"`
 	AttachTimeout         Duration         `yaml:"attach_timeout"`
 	InferServiceNamespace *bool            `yaml:"infer_service_namespace,omitempty"`
+}
+
+// DotnetRuntime describes .NET service metadata settings.
+type DotnetRuntime struct {
+	InferServiceNamespace *bool `yaml:"infer_service_namespace,omitempty"`
 }
 
 // JavaDebug describes Java runtime debug instrumentation settings.

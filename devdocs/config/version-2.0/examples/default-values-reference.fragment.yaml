@@ -497,6 +497,11 @@ extensions:
           enabled: false
           # Reserved; keep empty.
           filter: {}
+        # .NET service metadata controls.
+        dotnet:
+          # Infer a missing service namespace from the entry assembly company or
+          # the first segment of a dotted assembly name.
+          infer_service_namespace: false
 
       # network controls how network flow telemetry is captured and interpreted
       # for in-scope workloads (interfaces/protocols/cidrs, dedupe, enrichment, diagnostics).
